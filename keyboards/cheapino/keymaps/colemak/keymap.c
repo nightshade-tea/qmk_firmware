@@ -53,13 +53,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS]
             KC_TRNS, KC_NO),
 
         [L_SYM] = LAYOUT_split_3x5_3 (
-            KC_NO, KC_NO, KC_NO, MACRO_BRACKETS, MACRO_ANGLES,
+            KC_NO, KC_NO, KC_NO, MACRO_BRACES, MACRO_ANGLES,
             KC_GRV, KC_LBRC, LSFT (KC_9), LSFT (KC_0), KC_RBRC,
 
             KC_LSFT, KC_NO, MACRO_QUOTES, MACRO_PARENS, MACRO_ARROW,
             LSFT (KC_8), LSFT (KC_QUOT), KC_MINS, LSFT (KC_BSLS), LSFT (KC_1),
 
-            KC_LCTL, KC_LALT, KC_LGUI, MACRO_BRACES, KC_NO,
+            KC_LCTL, KC_LALT, KC_LGUI, MACRO_BRACKETS, KC_NO,
             LSFT (KC_7), KC_QUOT, LSFT (KC_MINS), KC_EQL, KC_BSLS,
 
             KC_NO, KC_TRNS, KC_NO,
@@ -91,7 +91,9 @@ process_record_user (uint16_t keycode, keyrecord_t *record)
           return false;
 
         case MACRO_BRACES:
-          SEND_STRING ("{\n\n}" SS_TAP (X_UP));
+          tap_code16 (KC_LCBR);
+          tap_code16 (KC_RCBR);
+          tap_code (KC_LEFT);
           return false;
 
         case MACRO_BRACKETS:
