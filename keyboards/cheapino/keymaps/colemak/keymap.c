@@ -73,6 +73,47 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS]
             KC_PSTE, KC_F11, KC_F12, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,
             KC_TRNS, KC_NO, TG_BASE, KC_TRNS, TG_STL) };
 
+/* handedness for chordal hold; thumbs are '*' so they never force a tap */
+const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM
+    = LAYOUT_split_3x5_3 (
+        'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R',
+        'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R',
+        'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R',
+        '*', '*', '*', '*', '*', '*');
+
+/* comma/dot/shift get chordal hold: a same-hand roll (e.g. "/m", "e.g")
+ * always resolves as a tap. ctrl on X keeps its old behavior. */
+bool
+get_chordal_hold (uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record,
+                  uint16_t other_keycode, keyrecord_t *other_record)
+{
+  switch (tap_hold_keycode)
+    {
+    case RGUI_T (KC_COMM):
+    case RALT_T (KC_DOT):
+    case LSFT_T (KC_Z):
+    case RSFT_T (KC_SLSH):
+      return get_chordal_hold_default (tap_hold_record, other_record);
+    }
+  return true;
+}
+
+/* right shift becomes shift as soon as an opposite-hand key is pressed,
+ * so fast rolls like "/" + "a" give "A" instead of "/a". same-hand presses
+ * never get here as holds because chordal hold settles them as taps first.
+ * left shift (Z) is left on permissive hold: with this on, rolls like
+ * "zone"/"dozen" turned into "One"/"doZen". */
+bool
+get_hold_on_other_key_press (uint16_t keycode, keyrecord_t *record)
+{
+  switch (keycode)
+    {
+    case RSFT_T (KC_SLSH):
+      return true;
+    }
+  return false;
+}
+
 static unsigned char stl = 0;
 static void
 set_led_color (layer_state_t current_state, layer_state_t base_state);

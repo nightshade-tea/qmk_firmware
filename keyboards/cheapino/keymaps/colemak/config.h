@@ -12,3 +12,5 @@
 /* macos sleep power mgmt quirks?? */
 #define NO_USB_STARTUP_CHECK
 #define USB_SUSPEND_WAKEUP_DELAY 0
+#define CHORDAL_HOLD
+#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
